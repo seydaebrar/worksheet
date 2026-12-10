@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b48">
+<title>ENG211 · Week 12 Digital Worksheet</title>
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #142b48;
+    --ink: #263d57;
+    --muted: #435a72;
+    --cream: #faf5ea;
+    --paper: #fffcf5;
+    --blue: #e4effa;
+    --line: #b9c9da;
+    --accent: #245782;
+    font: 100%/1.55 system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); }
+  [hidden] { display: none !important; }
+  a { color: #174d78; text-underline-offset: .18em; }
+  :focus-visible { outline: 3px solid #21669c; outline-offset: 4px; }
+  .wrap { width: min(100% - 2rem, 53rem); margin-inline: auto; }
+  .skip { position: absolute; left: 1rem; top: 1rem; z-index: 1; background: white; padding: .5rem 1rem; }
+  .skip:not(:focus) { clip-path: inset(50%); }
+  header { background: var(--navy); color: white; border-bottom: .45rem solid #b9d6ee; }
+  header .wrap { padding-block: clamp(2rem, 6vw, 4.5rem); }
+  .eyebrow { margin: 0; color: #cee3f6; font-weight: 700; letter-spacing: .08em; font-size: .85rem; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
+  h1 { font-size: clamp(2.6rem, 8vw, 5rem); margin: .5rem 0 .7rem; letter-spacing: -.04em; }
+  header p:last-child { margin: 0; color: #e4effa; max-width: 46ch; font-size: 1.08rem; }
+  main { padding-block: 1.5rem 3rem; }
+  .overview, details, section { border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); }
+  .overview { padding: 1rem clamp(1rem, 4vw, 1.7rem); background: var(--blue); }
+  .progress-label { display: flex; justify-content: space-between; gap: .4rem 1rem; flex-wrap: wrap; font-weight: 700; }
+  progress { width: 100%; height: .85rem; display: block; margin: .5rem 0 .7rem; appearance: none; border: 0; border-radius: 1rem; overflow: hidden; background: white; color: var(--accent); }
+  progress::-webkit-progress-bar { background: white; }
+  progress::-webkit-progress-value { background: var(--accent); }
+  progress::-moz-progress-bar { background: var(--accent); }
+  nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1rem; padding: 0; margin: 0; list-style: none; }
+  nav a { display: flex; align-items: center; min-height: 44px; font-weight: 650; }
+  details { margin-block: .75rem; padding-inline: 1rem; }
+  summary { cursor: pointer; padding-block: .65rem; min-height: 44px; font-weight: 700; }
+  details p, details ul { margin: 0 0 .75rem; }
+  section { margin-top: 1.25rem; padding: clamp(1rem, 4vw, 1.7rem); }
+  .part { margin: 0 0 .35rem; color: var(--accent); font-weight: 750; font-size: .84rem; letter-spacing: .08em; text-transform: uppercase; }
+  h2 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); color: var(--navy); }
+  .directions { margin: .55rem 0 1rem; color: var(--muted); }
+  fieldset { margin: 0; border: 0; padding: 0; min-inline-size: 0; }
+  legend { padding: 0; font-weight: 750; color: var(--navy); }
+  .question { border-top: 1px solid var(--line); padding: 1rem 0; }
+  .prompt { white-space: pre-line; margin: .35rem 0 .65rem; }
+  mark { color: inherit; background: var(--blue); padding: .08em .2em; font-weight: 700; }
+  .options { display: grid; gap: .4rem; }
+  .option { display: flex; align-items: center; gap: .7rem; padding: .45rem .7rem; min-height: 46px; cursor: pointer; background: white; border: 1px solid var(--line); border-radius: .5rem; }
+  .option:has(:checked) { background: var(--blue); border-color: var(--accent); }
+  input[type=radio] { margin: 0; width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex: none; }
+  .blanks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .6rem; }
+  .blank { display: grid; gap: .25rem; font-weight: 650; font-size: .9rem; }
+  input[type=text] { width: 100%; min-height: 46px; border-radius: .5rem; border: 1px solid #748da7; background: white; color: var(--navy); padding: .5rem .65rem; font: 1rem/1.4 system-ui, sans-serif; }
+  .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+  button { border: 1px solid var(--navy); border-radius: .5rem; background: var(--navy); color: white; font: inherit; font-weight: 700; min-height: 46px; padding: .5rem .9rem; cursor: pointer; }
+  button.secondary { color: var(--navy); background: var(--blue); }
+  .feedback { padding: 1rem; margin-top: .8rem; border-radius: .6rem; background: var(--blue); overflow-wrap: anywhere; }
+  .feedback h3 { margin: 0; color: var(--navy); }
+  .feedback ul { margin: .45rem 0 0; padding-left: 1.25rem; }
+  .feedback li + li { margin-top: .55rem; }
+  .notice { margin: .6rem 0 0; }
+  .notice:empty { margin: 0; }
+  .finish { margin-top: 1.5rem; }
+  @media (max-width: 35rem) { nav ul { grid-template-columns: 1fr; gap: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#worksheet">Skip to worksheet</a>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">ENG211 · Week 12 Digital Worksheet</p>
+    <h1>Been There,<br>Done That!</h1>
+    <p>Talk about life experiences, distinguish the present perfect from the simple past, and revisit vocabulary from café design, art, and architecture.</p>
+  </div>
+</header>
+<main class="wrap" id="worksheet" tabindex="-1">
+  <noscript><p>Enable JavaScript in your browser to use this worksheet.</p></noscript>
+  <div id="practice" hidden>
+    <div class="overview">
+      <div class="progress-label"><label for="progress">Worksheet progress</label><span id="progress-text">0 of 14 answered</span></div>
+      <progress id="progress" value="0" max="14" aria-describedby="progress-text"></progress>
+      <nav aria-label="Worksheet sections"><ul id="section-links"></ul></nav>
+    </div>
+    <details>
+      <summary>Quick grammar reference</summary>
+      <p>Use <strong>have or has + past participle</strong> for life experiences up to now. Use <strong>ever</strong> in questions and <strong>never</strong> to say an experience has happened zero times.</p>
+      <p>Use the <strong>simple past</strong> for a finished event at a specific past time, such as <em>last summer</em> or <em>two months ago</em>.</p>
+    </details>
+    <details>
+      <summary>Vocabulary bank</summary>
+      <ul>
+        <li><strong>minimalist</strong> — using few shapes, colors, or objects</li>
+        <li><strong>spacious</strong> — having plenty of room</li>
+        <li><strong>functional</strong> — designed to work well for its purpose</li>
+        <li><strong>interactive</strong> — allowing visitors to take part</li>
+      </ul>
+    </details>
+    <div id="sections"></div>
+    <div class="finish">
+      <p id="completion" role="status"></p>
+      <button class="secondary" type="button" id="restart" hidden>Start over</button>
+    </div>
+  </div>
+</main>
+<script>
+  'use strict';
+
+  const sections = [
+    {
+      title: 'Grammar in Context',
+      directions: 'Choose the option that correctly completes each conversation in standard written American English.',
+      questions: [
+        { prompt: 'A: Have you ever been to a café with an unusual design?\nB: Yes, I ______ a minimalist café during my trip to Budapest last summer.',
+          options: ['have visited', 'visited', 'have been to'], answer: ['visited'],
+          why: '“Last summer” is a finished time, so use the simple past visited.' },
+        { prompt: 'A: What do you think of the new library?\nB: I love it! I ______ in such a spacious and functional environment before.',
+          options: ['have never study', 'never studying', 'have never studied'], answer: ['have never studied'],
+          why: 'The speaker is describing their experience up to now. Use have + never + the past participle studied.' },
+        { prompt: 'A: Have you ever worked on a restoration project?\nB: Yes, our team ______ a historic building as part of a university project last semester.',
+          options: ['restored', 'has restored', 'have restored'], answer: ['restored'],
+          why: '“Last semester” is a finished time, so use the simple past restored.' }
+      ]
+    },
+    {
+      title: 'Complete the Conversations',
+      directions: 'Use the present perfect in each A line and the simple past in each B line. Type one answer in each box.',
+      questions: [
+        { prompt: 'A: (1) ______ you ever (2) ______ (design) something to improve people’s daily lives?\nB: Yes, I (3) ______ (create) a useful product for a competition last year.',
+          labels: ['Blank 1 · A', 'Blank 2 · A', 'Blank 3 · B'], answer: ['Have', 'designed', 'created'],
+          why: 'Have you ever designed asks about life experience. “Last year” calls for the simple past created.' },
+        { prompt: 'A: (1) ______ you ever (2) ______ (take) responsibility for a group project?\nB: Yes, I (3) ______ (lead) a product development project last semester.',
+          labels: ['Blank 1 · A', 'Blank 2 · A', 'Blank 3 · B'], answer: ['Have', 'taken', 'led'],
+          why: 'Taken is the past participle of take. Led is the simple past of lead and fits “last semester.”' },
+        { prompt: 'A: (1) ______ you ever (2) ______ (feel) inspired by a work of art?\nB: Yes, I (3) ______ (experience) that feeling at an exhibition two months ago.',
+          labels: ['Blank 1 · A', 'Blank 2 · A', 'Blank 3 · B'], answer: ['Have', 'felt', 'experienced'],
+          why: 'Felt is the past participle of feel. “Two months ago” calls for the simple past experienced.' }
+      ]
+    },
+    {
+      title: 'Spot and Correct the Mistake',
+      directions: 'For 7–9, replace only the marked words. For 10, rewrite the whole sentence in the present perfect and keep the meaning “zero visits.”',
+      questions: [
+        { prompt: 'Our team |has completed| the restoration project last month.',
+          labels: ['Replacement'], answer: ['completed'],
+          why: '“Last month” is a finished time. Replace has completed with the simple past completed.' },
+        { prompt: 'Have you ever |took| part in the development of a new product?',
+          labels: ['Replacement'], answer: ['taken'],
+          why: 'After have, use the past participle taken. Took is the simple past.' },
+        { prompt: 'I’ve never |saw| such a creative design.',
+          labels: ['Replacement'], answer: ['seen'],
+          why: 'I’ve means I have. The past participle of see is seen.' },
+        { prompt: 'I haven’t never visited an interactive art exhibition.',
+          labels: ['Corrected sentence'], answer: ['I have never visited an interactive art exhibition.'],
+          examples: 'I’ve never visited an interactive art exhibition. / I haven’t ever visited an interactive art exhibition.',
+          also: ['I have not ever visited an interactive art exhibition.', 'I have not visited an interactive art exhibition.', 'I have never visited an interactive art exhibition before.', 'I have not visited an interactive art exhibition before.', 'I have not ever visited an interactive art exhibition before.'],
+          why: 'For zero visits in standard written English, use have never visited or have not (ever) visited. Each uses a single negative.' }
+      ]
+    },
+    {
+      title: 'Grammar Meets Word Formation',
+      directions: 'Use the noun form of each base word in a noun blank and the simple past of each verb in a verb blank.',
+      questions: [
+        { prompt: 'Have you ever contributed to the ______ (develop) of a new product?',
+          labels: ['Noun'], answer: ['development'],
+          why: 'Development is the noun from develop. “The development of” names the process of creating the product.' },
+        { prompt: 'Our team (1) ______ (make) several changes to the café design last week. These changes led to a significant (2) ______ (improve).',
+          labels: ['Blank 1 · Verb', 'Blank 2 · Noun'], answer: ['made', 'improvement'],
+          why: '“Last week” calls for made. “A significant” introduces the singular noun improvement.' },
+        { prompt: 'Have you ever taken ______ (responsible) for a difficult project?',
+          labels: ['Noun'], answer: ['responsibility'],
+          why: 'Responsibility is the noun from responsible. The phrase is “take responsibility for.”' },
+        { prompt: 'The architects (1) ______ (complete) the (2) ______ (restore) of the historic building in 2024.',
+          labels: ['Blank 1 · Verb', 'Blank 2 · Noun'], answer: ['completed', 'restoration'],
+          why: '“In 2024” calls for the simple past completed. Restoration is the noun for returning the building to good condition.' }
+      ]
+    }
+  ];
+
+  const byId = id => document.getElementById(id);
+  const add = (parent, tag, content, className) => {
+    const node = document.createElement(tag);
+    if (content) node.textContent = content;
+    if (className) node.className = className;
+    parent.append(node);
+    return node;
+  };
+  const normalize = value => value.normalize('NFKC').trim().toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\s+/g, ' ')
+    .replace(/\s*[.!?]+$/, '')
+    .replace(/^i've\b/, 'i have')
+    .replace(/^i haven't\b/, 'i have not');
+  const values = item => item.options
+    ? [item.inputs.find(input => input.checked)?.value ?? '']
+    : item.inputs.map(input => input.value);
+  const answered = item => values(item).every(value => normalize(value) !== '');
+  const isCorrect = item => values(item).every((value, index) =>
+    [item.answer[index], ...(item.also ?? [])].some(answer => normalize(value) === normalize(answer)));
+  const items = sections.flatMap(section => section.questions);
+
+  function updateProgress() {
+    const count = items.filter(answered).length;
+    const checked = sections.filter(section => section.passed).length;
+    byId('progress').value = count;
+    byId('progress-text').textContent = count + ' of ' + items.length + ' answered';
+    byId('restart').hidden = !items.some(item => values(item).some(value => value.trim()));
+    const completion = checked === sections.length ? 'Worksheet complete. All four sections are correct.' : '';
+    if (byId('completion').textContent !== completion) byId('completion').textContent = completion;
+  }
+
+  let number = 0;
+  sections.forEach((section, index) => {
+    const letter = 'ABCD'[index];
+    const id = 'part-' + letter.toLowerCase();
+    const link = add(add(byId('section-links'), 'li'), 'a', letter + ' · ' + section.title);
+    link.href = '#' + id;
+    const panel = add(byId('sections'), 'section');
+    panel.id = id;
+    panel.setAttribute('aria-labelledby', id + '-title');
+    add(panel, 'p', 'Part ' + letter, 'part');
+    add(panel, 'h2', section.title).id = id + '-title';
+    add(panel, 'p', section.directions, 'directions');
+    const form = add(panel, 'form');
+    form.autocomplete = 'off';
+
+    section.questions.forEach(item => {
+      item.number = ++number;
+      const question = add(add(form, 'div', '', 'question'), 'fieldset');
+      add(question, 'legend', 'Question ' + item.number);
+      const prompt = add(question, 'p', '', 'prompt');
+      prompt.id = 'prompt-' + item.number;
+      question.setAttribute('aria-describedby', prompt.id);
+      const [before, marked, after] = item.prompt.split('|');
+      prompt.append(before);
+      if (marked) {
+        add(prompt, 'mark', marked).setAttribute('aria-label', 'Replace ' + marked);
+        prompt.append(after);
+      }
+      if (item.options) {
+        const options = add(question, 'div', '', 'options');
+        item.inputs = item.options.map(option => {
+          const label = add(options, 'label', '', 'option');
+          const input = add(label, 'input');
+          input.type = 'radio';
+          input.name = 'q' + item.number;
+          input.value = option;
+          label.append(option);
+          return input;
+        });
+      } else {
+        const blanks = add(question, 'div', '', 'blanks');
+        item.inputs = item.labels.map(label => {
+          const field = add(blanks, 'label', '', 'blank');
+          add(field, 'span', label);
+          const input = add(field, 'input');
+          input.type = 'text';
+          input.spellcheck = false;
+          input.setAttribute('autocapitalize', 'off');
+          input.setAttribute('autocorrect', 'off');
+          return input;
+        });
+      }
+    });
+
+    const actions = add(form, 'div', '', 'actions');
+    add(actions, 'button', 'Check Part ' + letter).type = 'submit';
+    const retry = add(actions, 'button', 'Retry missed questions', 'secondary');
+    retry.type = 'button';
+    retry.hidden = true;
+    const notice = add(form, 'p', '', 'notice');
+    notice.setAttribute('role', 'status');
+    const feedback = add(form, 'div', '', 'feedback');
+    feedback.hidden = true;
+    const heading = add(feedback, 'h3');
+    heading.tabIndex = -1;
+    const feedbackList = add(feedback, 'ul');
+
+    function clearFeedback() {
+      section.passed = false;
+      retry.hidden = true;
+      feedback.hidden = true;
+      feedbackList.replaceChildren();
+      notice.textContent = '';
+    }
+
+    form.addEventListener('input', () => {
+      clearFeedback();
+      updateProgress();
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      clearFeedback();
+      const incomplete = section.questions.find(item => !answered(item));
+      if (incomplete) {
+        notice.textContent = 'Finish Question ' + incomplete.number + ' before checking this section.';
+        const field = incomplete.options ? incomplete.inputs[0] : incomplete.inputs.find(input => !normalize(input.value));
+        field.focus();
+        updateProgress();
+        return;
+      }
+      let correct = 0;
+      section.questions.forEach(item => {
+        const matches = isCorrect(item);
+        if (matches) correct++;
+        const row = add(feedbackList, 'li');
+        add(row, 'strong', 'Question ' + item.number + ' · ' + (matches ? 'Correct' : 'Review'));
+        row.append(' — ' + item.why);
+        if (!matches) row.append(' Answer: ' + (item.examples ?? item.answer.join(' / ')));
+      });
+      section.passed = correct === section.questions.length;
+      heading.textContent = 'Part ' + letter + ' feedback · ' + correct + ' of ' + section.questions.length + ' correct';
+      retry.hidden = section.passed;
+      feedback.hidden = false;
+      heading.focus();
+      updateProgress();
+    });
+    retry.addEventListener('click', () => {
+      const missed = section.questions.filter(item => !isCorrect(item));
+      missed.forEach(item => item.inputs.forEach((input, fieldIndex) => {
+        if (item.options) input.checked = false;
+        else if (normalize(input.value) !== normalize(item.answer[fieldIndex])) input.value = '';
+      }));
+      clearFeedback();
+      notice.textContent = 'Revise the cleared answers, then check this section again.';
+      const first = missed[0];
+      (first.inputs.find(input => !input.value) ?? first.inputs[0]).focus();
+      updateProgress();
+    });
+    section.reset = () => {
+      form.reset();
+      clearFeedback();
+    };
+  });
+
+  byId('restart').addEventListener('click', () => {
+    if (!window.confirm('Clear all answers and start over?')) return;
+    sections.forEach(section => section.reset());
+    updateProgress();
+    byId('worksheet').focus();
+  });
+  updateProgress();
+  byId('practice').hidden = false;
+</script>
+</body>
+</html>
