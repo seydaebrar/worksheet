@@ -148,7 +148,7 @@
     },
     {
       title: 'Spot and Correct the Mistake',
-      directions: 'For 7–9, replace only the marked words. For 10, rewrite the whole sentence in the present perfect and keep the meaning “zero visits.”',
+      directions: 'Replace the marked words. For Question 10, you can also type the whole corrected sentence. Keep the meaning “zero visits.”',
       questions: [
         { prompt: 'Our team |has completed| the restoration project last month.',
           labels: ['Replacement'], answer: ['completed'],
@@ -159,10 +159,12 @@
         { prompt: 'I’ve never |saw| such a creative design.',
           labels: ['Replacement'], answer: ['seen'],
           why: 'I’ve means I have. The past participle of see is seen.' },
-        { prompt: 'I haven’t never visited an interactive art exhibition.',
-          labels: ['Corrected sentence'], answer: ['I have never visited an interactive art exhibition.'],
-          examples: 'I’ve never visited an interactive art exhibition. / I haven’t ever visited an interactive art exhibition.',
-          also: ['I have not ever visited an interactive art exhibition.', 'I have not visited an interactive art exhibition.', 'I have never visited an interactive art exhibition before.', 'I have not visited an interactive art exhibition before.', 'I have not ever visited an interactive art exhibition before.'],
+        { prompt: 'I |haven’t never| visited an interactive art exhibition.',
+          labels: ['Replacement or corrected sentence'], answer: ['have never'],
+          examples: 'have never / haven’t ever / haven’t. You can also write “I’ve never visited an interactive art exhibition.”',
+          also: ['have not', 'have not ever', "haven't", "haven't ever",
+            'I have never visited an interactive art exhibition.',
+            'I have not ever visited an interactive art exhibition.', 'I have not visited an interactive art exhibition.', 'I have never visited an interactive art exhibition before.', 'I have not visited an interactive art exhibition before.', 'I have not ever visited an interactive art exhibition before.'],
           why: 'For zero visits in standard written English, use have never visited or have not (ever) visited. Each uses a single negative.' }
       ]
     },
