@@ -118,7 +118,7 @@
   const sections = [
     {
       title: 'Grammar in Context',
-      directions: 'Choose the option that correctly completes each conversation in standard written American English.',
+      directions: 'Choose the correct option to complete each conversation.',
       questions: [
         { prompt: 'A: Have you ever been to a café with an unusual design?\nB: Yes, I ______ a minimalist café during my trip to Budapest last summer.',
           options: ['have visited', 'visited', 'have been to'], answer: ['visited'],
@@ -133,7 +133,7 @@
     },
     {
       title: 'Complete the Conversations',
-      directions: 'Use the present perfect in each A line and the simple past in each B line. Type one answer in each box.',
+      directions: 'Complete the conversations with the present perfect or the simple past. Type one answer in each box.',
       questions: [
         { prompt: 'A: (1) ______ you ever (2) ______ (design) something to improve people’s daily lives?\nB: Yes, I (3) ______ (create) a useful product for a competition last year.',
           labels: ['Blank 1 · A', 'Blank 2 · A', 'Blank 3 · B'], answer: ['Have', 'designed', 'created'],
@@ -148,7 +148,7 @@
     },
     {
       title: 'Spot and Correct the Mistake',
-      directions: 'Replace the marked words. For Question 10, use have + never. You can also type the whole corrected sentence.',
+      directions: 'Correct the marked words. In Question 10, keep never. You can also type the full corrected sentence for that question.',
       questions: [
         { prompt: 'Our team |has completed| the restoration project last month.',
           labels: ['Replacement'], answer: ['completed'],
@@ -168,19 +168,19 @@
     },
     {
       title: 'Grammar Meets Word Formation',
-      directions: 'Use the noun form of each base word in a noun blank and the simple past of each verb in a verb blank.',
+      directions: 'Complete each sentence with the correct form of the words in parentheses.',
       questions: [
         { prompt: 'Have you ever contributed to the ______ (develop) of a new product?',
-          labels: ['Noun'], answer: ['development'],
+          labels: ['Answer'], answer: ['development'],
           why: 'Development is the noun from develop. “The development of” names the process of creating the product.' },
         { prompt: 'Our team (1) ______ (make) several changes to the café design last week. These changes led to a significant (2) ______ (improve).',
-          labels: ['Blank 1 · Verb', 'Blank 2 · Noun'], answer: ['made', 'improvement'],
+          labels: ['Blank 1', 'Blank 2'], answer: ['made', 'improvement'],
           why: '“Last week” calls for made. “A significant” introduces the singular noun improvement.' },
         { prompt: 'Have you ever taken ______ (responsible) for a difficult project?',
-          labels: ['Noun'], answer: ['responsibility'],
+          labels: ['Answer'], answer: ['responsibility'],
           why: 'Responsibility is the noun from responsible. The phrase is “take responsibility for.”' },
         { prompt: 'The architects (1) ______ (complete) the (2) ______ (restore) of the historic building in 2024.',
-          labels: ['Blank 1 · Verb', 'Blank 2 · Noun'], answer: ['completed', 'restoration'],
+          labels: ['Blank 1', 'Blank 2'], answer: ['completed', 'restoration'],
           why: '“In 2024” calls for the simple past completed. Restoration is the noun for returning the building to good condition.' }
       ]
     }
